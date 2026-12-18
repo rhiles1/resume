@@ -1,31 +1,6 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { APPS, type AppId } from "../data/apps";
-
-export type WinState = {
-  id: number;
-  appId: AppId;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  z: number;
-  minimized: boolean;
-  maximized: boolean;
-};
-
-type Ctx = {
-  windows: WinState[];
-  activeId: number | null;
-  openApp: (appId: AppId) => void;
-  close: (id: number) => void;
-  focus: (id: number) => void;
-  minimize: (id: number) => void;
-  toggleMax: (id: number) => void;
-  move: (id: number, x: number, y: number) => void;
-  resize: (id: number, w: number, h: number) => void;
-};
-
-const WindowCtx = createContext<Ctx | null>(null);
+import { WindowCtx, type Ctx, type WinState } from "./windowContext";
 
 let idSeq = 1;
 
@@ -99,10 +74,4 @@ export function WindowProvider({ children }: { children: React.ReactNode }) {
   );
 
   return <WindowCtx.Provider value={value}>{children}</WindowCtx.Provider>;
-}
-
-export function useWM() {
-  const ctx = useContext(WindowCtx);
-  if (!ctx) throw new Error("useWM must be used within WindowProvider");
-  return ctx;
 }

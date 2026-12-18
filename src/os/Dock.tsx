@@ -1,6 +1,6 @@
 import { APP_LIST } from "../data/apps";
 import { Icon } from "../components/Icon";
-import { useWM } from "./WindowManager";
+import { useWM } from "./windowContext";
 
 export function Dock() {
   const { openApp, windows, focus } = useWM();

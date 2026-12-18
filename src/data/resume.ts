@@ -6,15 +6,15 @@
 export const profile = {
   name: "Rob Hiles",
   handle: "rhiles1",
-  title: "Backend Engineer",
+  title: "Fullstack Engineer",
   location: "Towson, MD",
   email: "roberthiles19@gmail.com",
   github: "https://github.com/rhiles1",
-  linkedin: "https://www.linkedin.com/in/rob-hiles", // TODO: confirm LinkedIn URL
+  linkedin: "https://www.linkedin.com/in/rob-hiles-b46291427/",
   resumePdf: "/Rob-Hiles-Resume.pdf",
-  tagline: "I build distributed services & APIs that other teams bet their uptime on.",
+  tagline: "I build web apps, from the screens people use to the APIs that keep them running.",
   summary:
-    "Backend engineer with 4+ years designing, building, and operating distributed services and APIs across cloud infrastructure. Depth in integration-heavy systems where data integrity and reliability are non-negotiable, built in a regulated, high-stakes environment. Strengths in API design (REST/gRPC), Redis-backed performance optimization, load & performance testing, and CI/CD on cloud infra. I own services end-to-end and ship quickly without breaking what other teams depend on.",
+    "I’m Rob Hiles, a fullstack engineer based in Towson, Maryland. I build and maintain file transfer systems for the CFTC. At CRISP Health, I connected public health agencies to a statewide health information exchange and modernized the web interfaces people used to share data.",
 };
 
 export type SkillGroup = { label: string; icon: string; items: string[] };
@@ -23,7 +23,12 @@ export const skills: SkillGroup[] = [
   {
     label: "Languages",
     icon: "code",
-    items: ["Python", "C# / .NET", "TypeScript", "JavaScript", "Node.js", "Express"],
+    items: ["C# / .NET", "Java", "TypeScript", "JavaScript", "Python", "SQL"],
+  },
+  {
+    label: "Web Interfaces",
+    icon: "sliders",
+    items: ["Angular", "Blazor", "Razor", "React", "jQuery"],
   },
   {
     label: "Data & Caching",
@@ -33,12 +38,12 @@ export const skills: SkillGroup[] = [
   {
     label: "APIs & Services",
     icon: "plug",
-    items: ["REST", "gRPC", "SOAP / WSDL", "SignalR", "Distributed service integration"],
+    items: ["REST", "gRPC", "SOAP / WSDL", "SignalR", "Spring Boot", "Node.js", "Express", "HL7 / FHIR"],
   },
   {
     label: "Cloud & Infra",
     icon: "cloud",
-    items: ["Azure", "Terraform (IaC)", "Azure DevOps CI/CD", "YAML pipelines", "Git"],
+    items: ["Azure", "AWS", "Docker", "Terraform", "Azure DevOps", "GitHub Actions", "Git"],
   },
   {
     label: "Testing & Performance",
@@ -58,31 +63,30 @@ export type Job = {
 
 export const experience: Job[] = [
   {
+    role: "Azure Cloud Native .NET Developer (Contractor)",
+    company: "CFTC",
+    location: "Washington, DC",
+    period: "Oct 2026 – Present",
+    current: true,
+    bullets: [
+      "Maintain file transfer systems across admin portals, Azure Functions, and IIS-hosted file management services.",
+      "Support WCF and CoreWCF services and clients across .NET Framework and .NET Core in a FedRAMP environment.",
+    ],
+  },
+  {
     role: "Software Engineer",
     company: "CRISP Health",
     location: "Columbia, MD",
-    period: "Jul 2022 – Present",
-    current: true,
+    period: "Jul 2021 – Oct 2026",
     bullets: [
-      "Design, build, and operate backend services in C#/.NET (REST and gRPC) integrating external systems and partner organizations across a statewide healthcare data exchange.",
-      "Reduced recurring production incidents and resolved security vulnerabilities across core systems, raising reliability for services other teams depend on.",
-      "Led the end-to-end migration of two production applications from an external vendor to internal ownership with no data loss.",
-      "Cut hot-path read latency by introducing Redis caching on heavily-hit endpoints.",
-      "Mentored interns on backend standards, code review, and incident response.",
+      "Led immunization system integrations for Maryland, West Virginia, Kentucky, and Rhode Island.",
+      "Built responsive interfaces with Angular, Blazor, Razor, and SignalR and developed REST, SOAP, and gRPC APIs in C#.",
+      "Improved referral data exchange between the health information exchange, community organizations, and external partners.",
+      "Mentored junior engineers and supported automated deployments using Terraform and Azure DevOps.",
     ],
   },
   {
-    role: "Software Engineer Intern",
-    company: "CRISP Health",
-    location: "Columbia, MD",
-    period: "Jul 2021 – Jul 2022",
-    bullets: [
-      "Built scalable REST, SOAP, and gRPC APIs in C#/.NET on Azure, supporting data exchange across distributed services.",
-      "Authored Terraform IaC and YAML CI/CD pipelines in Azure DevOps, cutting deployment setup time and enabling consistent, repeatable releases.",
-    ],
-  },
-  {
-    role: "Quality Assurance Engineer Intern",
+    role: "Quality Assurance Engineer",
     company: "CRISP Health",
     location: "Columbia, MD",
     period: "May 2020 – Jul 2021",
@@ -112,44 +116,63 @@ export type Project = {
   stack: string[];
   highlights: string[];
   repo: string;
+  live?: string;
+  planned?: boolean;
   emoji: string;
   accent: string;
 };
 
 export const projects: Project[] = [
   {
-    name: "AutoCoder",
-    tag: "BruhConductor · .NET 8 CLI",
-    blurb: "An autonomous coding-agent orchestrator.",
+    name: "Chat",
+    tag: "Angular · Spring Boot",
+    blurb: "Switch between GPT, Claude, and Gemini in one chat interface.",
     description:
-      "A .NET 8 console tool (`bruhc`) that drives an AI coding agent through multi-phase plan directories — running an implement → review → fix loop, gating every step on a real build, and shipping as a global dotnet tool.",
-    stack: ["C#", ".NET 8", "CLI", "xUnit", "Process orchestration"],
+      "Chatport streams responses as they arrive. Try the built-in demo without a key, or connect your own provider key to use a live model.",
+    stack: ["Angular", "TypeScript", "Java", "Spring Boot", "PostgreSQL", "Redis", "AWS"],
     highlights: [
-      "Implement → review → fix loop until the verdict is CLEAN",
-      "Red-build gate halts the loop before a reviewer ever sees broken code",
-      "Packaged & distributed as a global `dotnet tool`",
-      "Multi-project solution with a real test suite",
+      "Search models by name or filter by provider.",
+      "Stop a response, retry a prompt, or export a conversation.",
+      "Keep guest chats in the browser or sign in to sync history across devices.",
     ],
-    repo: "https://github.com/rhiles1/AutoCoder",
-    emoji: "🤖",
+    repo: "https://github.com/rhiles1/chat-port",
+    live: "https://chat.robhiles.com/",
+    emoji: "💬",
     accent: "#1d4aff",
   },
   {
-    name: "AutoReviewer",
-    tag: ".NET · AI PR review",
-    blurb: "AI pull-request reviewer that posts inline comments.",
+    name: "Poker",
+    tag: "Blazor · SignalR",
+    blurb: "Vote on story points privately and reveal estimates together.",
     description:
-      "A C# CLI that pulls PR context via the GitHub CLI, runs an AI model over the diff, and posts structured inline review comments back to the pull request.",
-    stack: ["C#", ".NET", "GitHub API", "Copilot CLI"],
+      "Pokerport is a real-time planning poker app for agile teams. Pick a deck, share a room link, and compare estimates without creating an account.",
+    stack: ["C#", ".NET 10", "Blazor WebAssembly", "SignalR", "Docker", "AWS"],
     highlights: [
-      "Clean service architecture (Cli / Git / GitHub / Review layers)",
-      "Prerequisite validation + IAiReviewService abstraction",
-      "Posts severity-tagged inline review comments",
-      "Extensible toward Jira / Azure DevOps work items",
+      "Choose Fibonacci, T-shirt sizes, a linear scale, powers of two, or a custom deck.",
+      "Join as a voter or watch as an observer.",
+      "Reveal the vote distribution and start a fresh round in the same room.",
     ],
-    repo: "https://github.com/rhiles1/AutoReviewer",
-    emoji: "🔍",
-    accent: "#f54e00",
+    repo: "https://github.com/rhiles1/poker-port",
+    live: "https://poker.robhiles.com/",
+    emoji: "🃏",
+    accent: "#ae3b08",
+  },
+  {
+    name: "Security",
+    tag: "Java · In progress",
+    blurb: "A desktop tool for reviewing web security tests in plain English.",
+    description:
+      "Securityport is in development. The first release will compare saved browser recordings, explain changes in security settings, and help developers write regression tests.",
+    stack: ["Java", "JavaFX", "SQLite", "JUnit"],
+    highlights: [
+      "Import browser recordings and remove sensitive values before analysis.",
+      "Use plain English to compare cookie settings and response headers across builds.",
+      "Trace findings to the recorded evidence and export a review report.",
+    ],
+    repo: "https://github.com/rhiles1/security-port",
+    planned: true,
+    emoji: "🛡️",
+    accent: "#137646",
   },
   {
     name: "bookrot",
@@ -164,7 +187,7 @@ export const projects: Project[] = [
       "Local SPM core (BookrotKit) with a real unit-test suite",
       "Earn-minutes ledger with deterministic, injectable clock",
     ],
-    repo: "https://github.com/rhiles1/bookrot",
+    repo: "https://github.com/rhiles1/bookrot-ios",
     emoji: "📚",
     accent: "#9b51e0",
   },
@@ -181,15 +204,15 @@ export const projects: Project[] = [
       "Complete App Store launch package",
       "Self-contained icon-gen tooling",
     ],
-    repo: "https://github.com/rhiles1/stacks",
+    repo: "https://github.com/rhiles1/stacks-ios",
     emoji: "🧱",
     accent: "#f9bd2b",
   },
 ];
 
 export const facts = [
-  "4+ years shipping backend services in a regulated, high-stakes domain",
-  "Healthcare data exchange at statewide scale",
-  "Owns services end-to-end: design → build → operate",
-  "Loves CLIs, AI dev-tooling, and native iOS on the side",
+  "I work with C#, Java, TypeScript, and SQL.",
+  "I build interfaces with Angular, Blazor, and React.",
+  "I deploy services on Azure and AWS.",
+  "I also make iOS apps and games in Swift.",
 ];

@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { Icon } from "../components/Icon";
-import { useWM } from "./WindowManager";
+import { useWM } from "./windowContext";
 import { APPS } from "../data/apps";
-import { profile } from "../data/resume";
 
 function useClock() {
   const [now, setNow] = useState(new Date());
@@ -28,7 +27,7 @@ export function MenuBar() {
         <button className="menu-apple" onClick={() => openApp("about")} aria-label="HilesOS menu">
           <Icon name="apple" size={16} />
         </button>
-        <strong className="menu-app">{profile.name.split(" ")[0]}OS</strong>
+        <strong className="menu-app">HilesOS</strong>
         <span className="menu-item menu-active">{activeTitle}</span>
         <span className="menu-item hide-sm">File</span>
         <span className="menu-item hide-sm">Edit</span>

@@ -4,7 +4,7 @@ import { Icon } from "../components/Icon";
 const rows = [
   { icon: "mail", label: "Email", value: profile.email, href: `mailto:${profile.email}` },
   { icon: "github", label: "GitHub", value: "github.com/rhiles1", href: profile.github },
-  { icon: "link", label: "LinkedIn", value: "linkedin.com/in/rob-hiles", href: profile.linkedin },
+  { icon: "link", label: "LinkedIn", value: profile.name + " ↗", href: profile.linkedin },
   { icon: "pin", label: "Location", value: profile.location, href: null },
 ];
 
@@ -13,7 +13,7 @@ export function ContactApp() {
     <div className="app contact">
       <div className="app-head">
         <h2><Icon name="mail" size={18} /> Get in touch</h2>
-        <p className="app-sub">Open to backend & platform roles.</p>
+        <p className="app-sub">Open to fullstack engineering roles.</p>
       </div>
 
       <ul className="contact-list">

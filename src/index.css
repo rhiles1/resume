@@ -327,10 +327,12 @@ a {
   line-height: 1.5;
 }
 .welcome-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: stretch;
   gap: 8px;
 }
+.welcome-actions .btn { justify-content: center; }
 .welcome-hint {
   margin: 14px 0 0;
   font-size: 12.5px;
@@ -639,10 +641,19 @@ a {
     top: 40px;
   }
   .desktop-icons {
-    inset: 12px 0 96px 8px;
-    right: auto;
-    max-height: 200px;
+    inset: 16px 10px 90px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-items: center;
+    overflow: auto;
   }
-  .desk-icon { width: 80px; }
+  .desktop-icons:has(+ .welcome) { visibility: hidden; }
+  .desk-icon { width: 100%; }
+  .welcome { max-height: calc(100dvh - 165px); overflow: auto; }
+  .welcome-actions .btn { font-size: 13px; padding-inline: 6px; }
+  .welcome-hint { display: none; }
+  .dock-inner { gap: 5px; padding: 7px; }
+  .dock-tile { width: min(50px, calc((100vw - 80px) / 8)); height: auto; aspect-ratio: 1; border-radius: 10px; }
+  .dock-tile svg { width: 66%; }
   .welcome-title { font-size: 44px; }
 }

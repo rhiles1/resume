@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { APPS } from "../data/apps";
-import { useWM, type WinState } from "./WindowManager";
+import { useWM, type WinState } from "./windowContext";
 import { Icon } from "../components/Icon";
 
 const MENUBAR_H = 30;

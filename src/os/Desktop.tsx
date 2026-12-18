@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { DesktopIcons } from "./DesktopIcons";
 import { Window } from "./Window";
-import { useWM } from "./WindowManager";
+import { useWM } from "./windowContext";
 import { profile } from "../data/resume";
 import { Icon } from "../components/Icon";
 
@@ -33,10 +33,10 @@ export function Desktop() {
             <span className="welcome-wave">👋</span> welcome to
           </div>
           <h1 className="welcome-title">
-            {profile.name.split(" ")[0]}
+            Hiles
             <span className="welcome-os">OS</span>
           </h1>
-          <p className="welcome-sub">{profile.title} · {profile.location}</p>
+          <p className="welcome-sub">{profile.name} · {profile.title}</p>
           <p className="welcome-tag">{profile.tagline}</p>
           <div className="welcome-actions">
             <button className="btn btn-primary" onClick={() => openApp("about")}>
@@ -48,6 +48,9 @@ export function Desktop() {
             <button className="btn" onClick={() => openApp("resume")}>
               <Icon name="doc" size={16} /> Résumé
             </button>
+            <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">
+              <Icon name="link" size={16} /> LinkedIn
+            </a>
           </div>
           <p className="welcome-hint">Double-click an icon · or try the Terminal 👾</p>
         </div>

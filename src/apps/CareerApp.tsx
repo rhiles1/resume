@@ -6,7 +6,7 @@ export function CareerApp() {
     <div className="app career">
       <div className="app-head">
         <h2><Icon name="briefcase" size={18} /> Experience</h2>
-        <p className="app-sub">4+ years · backend · regulated healthcare data exchange</p>
+        <p className="app-sub">Fullstack engineering in federal services and healthcare</p>
       </div>
 
       <ol className="timeline">

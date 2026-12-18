@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useWM } from "../os/WindowManager";
+import { useWM } from "../os/windowContext";
 import type { AppId } from "../data/apps";
 import { profile, projects, skills, experience, education } from "../data/resume";
 
@@ -9,7 +9,7 @@ const HELP = `Available commands:
   help            show this help
   about           who is rob?
   whoami          ...
-  projects        list open-source projects
+  projects        list portfolio projects
   skills          list the stack
   experience      work history
   education       schooling
@@ -27,7 +27,7 @@ const OPENABLE: AppId[] = ["about", "projects", "skills", "career", "education",
 export function TerminalApp() {
   const { openApp } = useWM();
   const [lines, setLines] = useState<Line[]>([
-    { kind: "out", text: `${profile.name.split(" ")[0]}OS shell — type 'help' to get started.` },
+    { kind: "out", text: `HilesOS shell · type 'help' to get started.` },
   ]);
   const [value, setValue] = useState("");
   const [history, setHistory] = useState<string[]>([]);
@@ -80,6 +80,7 @@ export function TerminalApp() {
         return print([
           { kind: "out", text: `email   ${profile.email}` },
           { kind: "out", text: `github  ${profile.github}` },
+          { kind: "out", text: `linkedin  ${profile.linkedin}` },
           { kind: "out", text: `loc     ${profile.location}` },
         ]);
       case "resume":
@@ -168,8 +169,8 @@ function neofetch() {
     "        .--.         rhiles1@hilesos",
     "       |o_o |        -----------------",
     "       |:_/ |        OS:     HilesOS 4.2",
-    "      //   \\ \\       Role:   Backend Engineer",
-    "     (|     | )      Uptime: 4+ years",
+    `      //   \\ \\       Role:   ${profile.title}`,
+    "     (|     | )      Uptime: 5+ years",
     "    /'\\_   _/`\\      Shell:  rh-sh",
     "    \\___)=(___/      Stack:  C#/.NET · Python · TS",
   ].join("\n");

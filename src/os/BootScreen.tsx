@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { profile } from "../data/resume";
 
 const LINES = [
   "HilesOS BIOS v4.2 — POST OK",
-  "init backend services .......... ok",
+  "init web applications .......... ok",
   "mount /dev/redis ............... ok",
   "connect azure region us-east ... ok",
   "spawn gRPC listeners ........... ok",
@@ -31,9 +30,9 @@ export function BootScreen({ onDone }: { onDone: () => void }) {
   return (
     <div className={`boot ${fading ? "boot-out" : ""}`} onClick={onDone}>
       <div className="boot-logo">
-        <span className="boot-mark">{profile.name.split(" ")[0][0]}</span>
+        <span className="boot-mark">H</span>
       </div>
-      <div className="boot-name">{profile.name.split(" ")[0]}OS</div>
+      <div className="boot-name">HilesOS</div>
       <pre className="boot-log">
         {LINES.slice(0, shown).map((l, i) => (
           <div key={i} className="boot-line">

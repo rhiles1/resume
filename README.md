@@ -1,6 +1,6 @@
-# HilesOS — an interactive desktop-OS résumé
+# HilesOS | An interactive desktop résumé
 
-A playful, PostHog-inspired retro **operating-system** résumé for **Rob Hiles**, Backend Engineer.
+A playful, PostHog-inspired retro **operating-system** résumé for **Rob Hiles**, Fullstack Engineer.
 Boot it up, drag the windows around, browse projects in a Finder-style grid, or poke around the
 working `Terminal.app`.
 

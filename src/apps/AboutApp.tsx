@@ -32,6 +32,9 @@ export function AboutApp() {
         <a className="btn btn-primary" href={profile.github} target="_blank" rel="noreferrer">
           <Icon name="github" size={16} /> GitHub
         </a>
+        <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">
+          <Icon name="link" size={16} /> LinkedIn
+        </a>
         <a className="btn" href={`mailto:${profile.email}`}>
           <Icon name="mail" size={16} /> Email
         </a>
